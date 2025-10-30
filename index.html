@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FarmAssist Pro - Plant Disease Identification & Treatment</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2e7d32;
+            --primary-light: #4caf50;
+            --primary-dark: #1b5e20;
+            --secondary: #ff9800;
+            --accent: #ff5722;
+            --light: #f5f5f5;
+            --dark: #333;
+            --gray: #757575;
+            --light-gray: #e0e0e0;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f9f9f9;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        header {
+            background: linear-gradient(to right, var(--primary), var(--primary-light));
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo i {
+            margin-right: 10px;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 20px;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: opacity 0.3s;
+            padding: 5px 10px;
+            border-radius: 4px;
+        }
+        
+        nav ul li a:hover, nav ul li a.active {
+            background: rgba(255,255,255,0.2);
+        }
+        
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80') no-repeat center center/cover;
+            height: 500px;
+            display: flex;
+            align-items: center;
+            position: relative;
+            text-align: center;
+        }
+        
+        .hero-content {
+            color: white;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: var(--secondary);
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 4px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        
+        .btn:hover {
+            background: #f57c00;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid white;
+        }
+        
+        .btn-outline:hover {
+            background: white;
+            color: var(--primary);
+        }
+        
+        section {
+            padding: 5rem 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--primary-dark);
+            position: relative;
+        }
+        
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: var(--secondary);
+            margin: 15px auto;
+            border-radius: 2px;
+        }
+        
+        .features {
+            background: white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            border-radius: 8px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        
+        .feature-card {
+            text-align: center;
+            padding: 1.5rem;
+            border-radius: 8px;
+            transition: transform 0.3s;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        
+        .feature-card h3 {
+            margin-bottom: 1rem;
+            color: var(--primary-dark);
+        }
+        
+        .search-container {
+            max-width: 600px;
+            margin: 0 auto 3rem;
+            position: relative;
+        }
+        
+        .search-box {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid var(--light-gray);
+            border-radius: 50px;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+        
+        .search-box:focus {
+            border-color: var(--primary);
+        }
+        
+        .search-icon {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray);
+        }
+        
+        .filter-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 2rem;
+        }
+        
+        .filter-btn {
+            padding: 8px 16px;
+            background: white;
+            border: 1px solid var(--light-gray);
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        .disease-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .disease-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+        
+        .disease-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+        }
+        
+        .disease-img {
+            height: 200px;
+            width: 100%;
+            object-fit: cover;
+        }
+        
+        .disease-content {
+            padding: 1.5rem;
+        }
+        
+        .disease-name {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary-dark);
+        }
+        
+        .disease-scientific {
+            font-style: italic;
+            color: var(--gray);
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+        
+        .disease-plants {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin-bottom: 1rem;
+        }
+        
+        .plant-tag {
+            background: var(--light);
+            padding: 3px 8px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            color: var(--dark);
+        }
+        
+        .treatment-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 1000;
+            overflow-y: auto;
+            padding: 20px 0;
+        }
+        
+        .modal-content {
+            background: white;
+            width: 90%;
+            max-width: 900px;
+            margin: 2rem auto;
+            border-radius: 8px;
+            padding: 2rem;
+            position: relative;
+            box-shadow: 0 5px 30px rgba(0,0,0,0.3);
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--gray);
+            background: var(--light);
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s;
+        }
+        
+        .close-modal:hover {
+            background: var(--light-gray);
+        }
+        
+        .modal-header {
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--light-gray);
+        }
+        
+        .modal-title {
+            font-size: 1.8rem;
+            color: var(--primary-dark);
+        }
+        
+        .modal-subtitle {
+            color: var(--gray);
+            margin-top: 5px;
+        }
+        
+        .modal-body {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+        
+        .modal-img {
+            width: 100%;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        
+        .treatment-section {
+            margin-bottom: 1.5rem;
+        }
+        
+        .treatment-section h3 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .treatment-section h3 i {
+            margin-right: 10px;
+        }
+        
+        .treatment-list {
+            list-style-type: none;
+        }
+        
+        .treatment-list li {
+            margin-bottom: 8px;
+            padding-left: 20px;
+            position: relative;
+        }
+        
+        .treatment-list li:before {
+            content: '•';
+            color: var(--primary);
+            position: absolute;
+            left: 0;
+        }
+        
+        .chemical-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .chemical-card {
+            background: var(--light);
+            padding: 1rem;
+            border-radius: 6px;
+            border-left: 4px solid var(--accent);
+        }
+        
+        .chemical-name {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .chemical-dosage {
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+        
+        footer {
+            background: var(--primary-dark);
+            color: white;
+            padding: 3rem 0 1.5rem;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+        
+        .footer-section ul {
+            list-style: none;
+        }
+        
+        .footer-section ul li {
+            margin-bottom: 8px;
+        }
+        
+        .footer-section a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-section a:hover {
+            color: white;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #ccc;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            .modal-body {
+                grid-template-columns: 1fr;
+            }
+            
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 1rem;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 0 10px;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .chemical-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-leaf"></i> FarmAssist Pro
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#home" class="active">Home</a></li>
+                        <li><a href="#diseases">Diseases</a></li>
+                        <li><a href="#prevention">Prevention</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Protect Your Crops, Secure Your Harvest</h1>
+                <p>Identify plant diseases quickly and learn effective treatment methods with our comprehensive guide for farmers.</p>
+                <a href="#diseases" class="btn">Explore Diseases</a>
+                <a href="#prevention" class="btn btn-outline">Prevention Tips</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title">How FarmAssist Pro Helps Farmers</h2>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <h3>Quick Identification</h3>
+                    <p>Identify plant diseases through visual symptoms and detailed descriptions.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-prescription-bottle"></i>
+                    </div>
+                    <h3>Treatment Solutions</h3>
+                    <p>Get both chemical and organic treatment options for each disease.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Prevention Methods</h3>
+                    <p>Learn how to prevent diseases before they damage your crops.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3>Mobile Friendly</h3>
+                    <p>Access information anytime, anywhere, even in the field.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="diseases">
+        <div class="container">
+            <h2 class="section-title">Common Plant Diseases</h2>
+            
+            <div class="search-container">
+                <input type="text" class="search-box" id="searchInput" placeholder="Search for diseases, plants, or symptoms...">
+                <i class="fas fa-search search-icon"></i>
+            </div>
+            
+            <div class="filter-container">
+                <button class="filter-btn active" data-filter="all">All Plants</button>
+                <button class="filter-btn" data-filter="tomato">Tomato</button>
+                <button class="filter-btn" data-filter="potato">Potato</button>
+                <button class="filter-btn" data-filter="rice">Rice</button>
+                <button class="filter-btn" data-filter="wheat">Wheat</button>
+                <button class="filter-btn" data-filter="corn">Corn</button>
+                <button class="filter-btn" data-filter="fruit">Fruit Trees</button>
+            </div>
+            
+            <div class="disease-grid" id="diseaseContainer">
+                <!-- Disease cards will be populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <div id="treatmentModal" class="treatment-modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div class="modal-header">
+                <h2 class="modal-title" id="modalDiseaseName">Disease Name</h2>
+                <p class="modal-subtitle" id="modalScientificName">Scientific Name</p>
+                <div class="disease-plants" id="modalPlants">
+                    <!-- Plant tags will be added here -->
+                </div>
+            </div>
+            <div class="modal-body">
+                <div>
+                    <img id="modalDiseaseImg" src="" alt="Disease Image" class="modal-img">
+                    <div class="treatment-section">
+                        <h3><i class="fas fa-info-circle"></i> Symptoms</h3>
+                        <ul class="treatment-list" id="modalSymptoms">
+                            <!-- Symptoms will be added here -->
+                        </ul>
+                    </div>
+                </div>
+                <div>
+                    <div class="treatment-section">
+                        <h3><i class="fas fa-shield-alt"></i> Prevention</h3>
+                        <ul class="treatment-list" id="modalPrevention">
+                            <!-- Prevention methods will be added here -->
+                        </ul>
+                    </div>
+                    <div class="treatment-section">
+                        <h3><i class="fas fa-flask"></i> Chemical Treatment</h3>
+                        <p id="modalChemicalDesc"></p>
+                        <div class="chemical-grid" id="modalChemical">
+                            <!-- Chemical treatments will be added here -->
+                        </div>
+                    </div>
+                    <div class="treatment-section">
+                        <h3><i class="fas fa-leaf"></i> Organic Treatment</h3>
+                        <ul class="treatment-list" id="modalOrganic">
+                            <!-- Organic treatments will be added here -->
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>FarmAssist Pro</h3>
+                    <p>Your trusted partner in crop protection and disease management.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#diseases">Disease Library</a></li>
+                        <li><a href="#prevention">Prevention Guide</a></li>
+                        <li><a href="#about">About Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Us</h3>
+                    <ul>
+                        <li><i class="fas fa-envelope"></i> info@farmassistpro.com</li>
+                        <li><i class="fas fa-phone"></i> +1 234 567 890</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Agricultural Research Center</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 FarmAssist Pro. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Enhanced disease data with more details
+        const diseases = [
+            {
+                id: 1,
+                name: "Late Blight",
+                scientific: "Phytophthora infestans",
+                plants: ["tomato", "potato"],
+                image: "https://images.unsplash.com/photo-1597256211079-87f0f2c13c1c?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                symptoms: [
+                    "Dark, water-soaked spots on leaves and stems",
+                    "White fungal growth on undersides of leaves in humid conditions",
+                    "Rapid browning and wilting of foliage",
+                    "Dark, firm rot on fruits and tubers"
+                ],
+                prevention: [
+                    "Use certified disease-free seeds and tubers",
+                    "Practice crop rotation (3-4 years)",
+                    "Ensure proper spacing for air circulation",
+                    "Avoid overhead irrigation",
+                    "Apply preventative fungicides in high-risk periods"
+                ],
+                chemical: {
+                    description: "Apply fungicides at first sign of disease and continue every 7-10 days during favorable conditions.",
+                    products: [
+                        { name: "Chlorothalonil", dosage: "1.5-2 pts/A" },
+                        { name: "Mancozeb", dosage: "1-2 lbs/A" },
+                        { name: "Metalaxyl", dosage: "Follow label instructions" },
+                        { name: "Copper-based fungicides", dosage: "As per product label" }
+                    ]
+                },
+                organic: [
+                    "Apply copper-based fungicides (allowed in organic farming)",
+                    "Use compost tea or biofungicides containing Bacillus subtilis",
+                    "Remove and destroy infected plants immediately",
+                    "Improve soil drainage and avoid waterlogged conditions"
+                ]
+            },
+            {
+                id: 2,
+                name: "Powdery Mildew",
+                scientific: "Erysiphe, Podosphaera, etc.",
+                plants: ["tomato", "wheat", "fruit"],
+                image: "https://images.unsplash.com/photo-1597848212624-e5d0e4b0a5fc?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                symptoms: [
+                    "White, powdery fungal growth on leaves, stems, and sometimes flowers",
+                    "Leaves may turn yellow, curl, or drop prematurely",
+                    "Stunted plant growth in severe cases",
+                    "Reduced yield and quality of fruits"
+                ],
+                prevention: [
+                    "Ensure good air circulation around plants",
+                    "Avoid overhead watering",
+                    "Plant resistant varieties when available",
+                    "Remove and destroy infected plant parts",
+                    "Apply sulfur-based preventatives early in season"
+                ],
+                chemical: {
+                    description: "Apply fungicides when conditions favor disease development and at first sign of infection.",
+                    products: [
+                        { name: "Myclobutanil", dosage: "Follow label instructions" },
+                        { name: "Propiconazole", dosage: "As per product label" },
+                        { name: "Sulfur", dosage: "3-5 lbs/A" },
+                        { name: "Triadimefon", dosage: "Follow label instructions" }
+                    ]
+                },
+                organic: [
+                    "Use baking soda solution (1 tbsp baking soda + 1/2 tsp liquid soap + 1 gallon water)",
+                    "Apply neem oil or horticultural oil sprays",
+                    "Use milk spray (1 part milk to 9 parts water)",
+                    "Apply potassium bicarbonate-based fungicides"
+                ]
+            },
+            {
+                id: 3,
+                name: "Bacterial Blight",
+                scientific: "Xanthomonas oryzae",
+                plants: ["rice"],
+                image: "https://images.unsplash.com/photo-1595871805373-0d4665c0a6e5?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                symptoms: [
+                    "Water-soaked lesions on leaves that turn yellow and then white or gray",
+                    "Lesions may have yellow halos",
+                    "Wilting and drying of leaves, giving a burned appearance",
+                    "Reduced grain yield and quality"
+                ],
+                prevention: [
+                    "Use certified disease-free seeds",
+                    "Avoid working in fields when plants are wet",
+                    "Practice balanced fertilization",
+                    "Ensure proper water management",
+                    "Remove weed hosts and crop residues"
+                ],
+                chemical: {
+                    description: "Copper-based bactericides can help manage the disease when applied preventatively.",
+                    products: [
+                        { name: "Copper hydroxide", dosage: "As per product label" },
+                        { name: "Copper oxychloride", dosage: "Follow label instructions" },
+                        { name: "Streptomycin", dosage: "100-200 ppm" }
+                    ]
+                },
+                organic: [
+                    "Use copper-based bactericides (allowed in organic farming)",
+                    "Apply plant extracts with antimicrobial properties",
+                    "Use bio-control agents like Bacillus subtilis",
+                    "Practice field sanitation and crop rotation"
+                ]
+            },
+            {
+                id: 4,
+                name: "Fusarium Wilt",
+                scientific: "Fusarium oxysporum",
+                plants: ["tomato", "banana", "cotton"],
+                image: "https://images.unsplash.com/photo-1597256211079-87f0f2c13c1c?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                symptoms: [
+                    "Yellowing and wilting of lower leaves, progressing upward",
+                    "Brown discoloration in the vascular tissue when stem is cut open",
+                    "Stunted growth and reduced yield",
+                    "Plant death in severe cases"
+                ],
+                prevention: [
+                    "Use resistant varieties when available",
+                    "Practice crop rotation with non-host plants",
+                    "Solarize soil before planting",
+                    "Avoid overwatering and improve soil drainage",
+                    "Use disease-free planting material"
+                ],
+                chemical: {
+                    description: "Soil fumigation before planting. No effective chemical treatment once plants are infected.",
+                    products: [
+                        { name: "Metam sodium", dosage: "Follow label instructions for soil fumigation" },
+                        { name: "Chloropicrin", dosage: "As per product label for soil treatment" }
+                    ]
+                },
+                organic: [
+                    "Apply biocontrol agents like Trichoderma harzianum",
+                    "Improve soil health with compost and organic matter",
+                    "Use resistant varieties",
+                    "Practice long crop rotations (4-5 years)"
+                ]
+            },
+            {
+                id: 5,
+                name: "Rice Blast",
+                scientific: "Magnaporthe oryzae",
+                plants: ["rice"],
+                image: "https://images.unsplash.com/photo-1595871805373-0d4665c0a6e5?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                symptoms: [
+                    "Diamond-shaped lesions with gray centers and brown borders on leaves",
+                    "Lesions on stems and panicles",
+                    "White to gray-green spore masses in lesion centers under humid conditions",
+                    "Severe cases can cause empty panicles and significant yield loss"
+                ],
+                prevention: [
+                    "Plant resistant varieties",
+                    "Avoid excessive nitrogen fertilization",
+                    "Practice proper water management",
+                    "Use certified disease-free seeds",
+                    "Remove and destroy infected plant debris"
+                ],
+                chemical: {
+                    description: "Apply fungicides preventatively or at first sign of disease during critical growth stages.",
+                    products: [
+                        { name: "Tricyclazole", dosage: "Follow label instructions" },
+                        { name: "Azoxystrobin", dosage: "As per product label" },
+                        { name: "Isoprothiolane", dosage: "Follow label instructions" },
+                        { name: "Carbendazim", dosage: "As per product label" }
+                    ]
+                },
+                organic: [
+                    "Use silicon fertilization to strengthen plant cell walls",
+                    "Apply plant extracts with antifungal properties",
+                    "Use bio-control agents like Pseudomonas fluorescens",
+                    "Practice balanced nutrition and proper water management"
+                ]
+            },
+            {
+                id: 6,
+                name: "Early Blight",
+                scientific: "Alternaria solani",
+                plants: ["tomato", "potato"],
+                image: "https://images.unsplash.com/photo-1597256211079-87f0f2c13c1c?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                symptoms: [
+                    "Dark brown spots with concentric rings on lower leaves, resembling a target",
+                    "Yellow halos around lesions",
+                    "Leaves may yellow and drop prematurely",
+                    "Lesions on stems and fruits in severe cases"
+                ],
+                prevention: [
+                    "Practice crop rotation (2-3 years)",
+                    "Remove plant debris at end of season",
+                    "Use mulch to prevent soil splash",
+                    "Ensure proper plant spacing for air circulation",
+                    "Use resistant varieties when available"
+                ],
+                chemical: {
+                    description: "Apply fungicides at first sign of disease and continue every 7-14 days as needed.",
+                    products: [
+                        { name: "Chlorothalonil", dosage: "1.5-2 pts/A" },
+                        { name: "Mancozeb", dosage: "1-2 lbs/A" },
+                        { name: "Azoxystrobin", dosage: "Follow label instructions" },
+                        { name: "Copper-based fungicides", dosage: "As per product label" }
+                    ]
+                },
+                organic: [
+                    "Use copper-based fungicides",
+                    "Apply neem oil or baking soda sprays",
+                    "Use compost tea to improve plant health",
+                    "Remove and destroy infected leaves"
+                ]
+            },
+            {
+                id: 7,
+                name: "Wheat Rust",
+                scientific: "Puccinia species",
+                plants: ["wheat"],
+                image: "https://images.unsplash.com/photo-1597848212624-e5d0e4b0a5fc?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                symptoms: [
+                    "Small, raised pustules on leaves, stems, or glumes",
+                    "Pustules release reddish-brown, yellow, or black powdery spores",
+                    "Yellowing and drying of leaves",
+                    "Reduced grain filling and yield loss"
+                ],
+                prevention: [
+                    "Plant resistant varieties",
+                    "Practice crop rotation with non-host plants",
+                    "Avoid excessive nitrogen fertilization",
+                    "Destroy volunteer wheat plants",
+                    "Time planting to avoid favorable conditions for disease"
+                ],
+                chemical: {
+                    description: "Apply fungicides when conditions favor disease development and at first sign of infection.",
+                    products: [
+                        { name: "Propiconazole", dosage: "4-6 fl oz/A" },
+                        { name: "Tebuconazole", dosage: "Follow label instructions" },
+                        { name: "Azoxystrobin", dosage: "As per product label" },
+                        { name: "Pyraclostrobin", dosage: "Follow label instructions" }
+                    ]
+                },
+                organic: [
+                    "Use sulfur dust or sprays",
+                    "Apply plant extracts with antifungal properties",
+                    "Use resistant varieties",
+                    "Practice proper field sanitation"
+                ]
+            },
+            {
+                id: 8,
+                name: "Corn Smut",
+                scientific: "Ustilago maydis",
+                plants: ["corn"],
+                image: "https://images.unsplash.com/photo-1595871805373-0d4665c0a6e5?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                symptoms: [
+                    "Large, swollen galls on any above-ground plant part",
+                    "Galls initially white and firm, turning black and powdery as they mature",
+                    "Galls release black spores when ruptured",
+                    "Reduced yield if ears are affected"
+                ],
+                prevention: [
+                    "Plant resistant hybrids",
+                    "Avoid mechanical injury to plants",
+                    "Practice crop rotation (2-3 years)",
+                    "Remove and destroy galls before they rupture",
+                    "Balance nitrogen fertilization"
+                ],
+                chemical: {
+                    description: "Seed treatment fungicides can help prevent infection. No effective foliar treatments.",
+                    products: [
+                        { name: "Thiram", dosage: "As seed treatment" },
+                        { name: "Captan", dosage: "As seed treatment" },
+                        { name: "Azoxystrobin", dosage: "As seed treatment" }
+                    ]
+                },
+                organic: [
+                    "Use resistant varieties",
+                    "Remove and destroy galls before spores are released",
+                    "Practice crop rotation",
+                    "Avoid plant injury during cultivation"
+                ]
+            },
+            {
+                id: 9,
+                name: "Apple Scab",
+                scientific: "Venturia inaequalis",
+                plants: ["fruit"],
+                image: "https://images.unsplash.com/photo-1597256211079-87f0f2c13c1c?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                symptoms: [
+                    "Olive-green to black spots on leaves and fruits",
+                    "Spots may become velvety and cracked",
+                    "Leaves may yellow and drop prematurely",
+                    "Fruit lesions become scabby and may cause fruit deformation"
+                ],
+                prevention: [
+                    "Plant resistant varieties",
+                    "Rake and destroy fallen leaves in autumn",
+                    "Prune for good air circulation",
+                    "Apply preventative fungicides in spring",
+                    "Use drip irrigation instead of overhead"
+                ],
+                chemical: {
+                    description: "Apply fungicides from green tip through petal fall and continue as needed based on weather conditions.",
+                    products: [
+                        { name: "Captan", dosage: "Follow label instructions" },
+                        { name: "Myclobutanil", dosage: "As per product label" },
+                        { name: "Sulfur", dosage: "10-30 lbs/A" },
+                        { name: "Dodine", dosage: "Follow label instructions" }
+                    ]
+                },
+                organic: [
+                    "Use sulfur or lime-sulfur sprays",
+                    "Apply potassium bicarbonate-based fungicides",
+                    "Use compost tea or biofungicides",
+                    "Practice good orchard sanitation"
+                ]
+            },
+            {
+                id: 10,
+                name: "Citrus Canker",
+                scientific: "Xanthomonas axonopodis",
+                plants: ["fruit"],
+                image: "https://images.unsplash.com/photo-1597848212624-e5d0e4b0a5fc?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                symptoms: [
+                    "Raised, corky lesions on leaves, stems, and fruits",
+                    "Lesions have yellow halos and may appear on both leaf surfaces",
+                    "Premature leaf and fruit drop",
+                    "Twig dieback in severe cases"
+                ],
+                prevention: [
+                    "Use certified disease-free nursery stock",
+                    "Control citrus leafminer populations",
+                    "Avoid overhead irrigation",
+                    "Disinfect pruning tools between trees",
+                    "Implement windbreaks to reduce spread"
+                ],
+                chemical: {
+                    description: "Copper-based bactericides can help manage the disease when applied preventatively.",
+                    products: [
+                        { name: "Copper hydroxide", dosage: "As per product label" },
+                        { name: "Copper oxychloride", dosage: "Follow label instructions" },
+                        { name: "Streptomycin", dosage: "100-200 ppm" }
+                    ]
+                },
+                organic: [
+                    "Use copper-based bactericides (allowed in organic farming)",
+                    "Apply plant extracts with antimicrobial properties",
+                    "Use bio-control agents",
+                    "Practice proper orchard sanitation"
+                ]
+            }
+            // Additional diseases would continue here...
+        ];
+
+        // DOM elements
+        const diseaseContainer = document.getElementById('diseaseContainer');
+        const treatmentModal = document.getElementById('treatmentModal');
+        const closeModal = document.querySelector('.close-modal');
+        const modalDiseaseName = document.getElementById('modalDiseaseName');
+        const modalScientificName = document.getElementById('modalScientificName');
+        const modalPlants = document.getElementById('modalPlants');
+        const modalDiseaseImg = document.getElementById('modalDiseaseImg');
+        const modalSymptoms = document.getElementById('modalSymptoms');
+        const modalPrevention = document.getElementById('modalPrevention');
+        const modalChemicalDesc = document.getElementById('modalChemicalDesc');
+        const modalChemical = document.getElementById('modalChemical');
+        const modalOrganic = document.getElementById('modalOrganic');
+        const searchInput = document.getElementById('searchInput');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+
+        // Populate disease cards
+        function populateDiseaseCards(filteredDiseases = diseases) {
+            diseaseContainer.innerHTML = '';
+            
+            filteredDiseases.forEach(disease => {
+                const card = document.createElement('div');
+                card.className = 'disease-card';
+                card.setAttribute('data-plants', disease.plants.join(' '));
+                
+                // Create plant tags
+                let plantTags = '';
+                disease.plants.forEach(plant => {
+                    plantTags += `<span class="plant-tag">${plant}</span>`;
+                });
+                
+                card.innerHTML = `
+                    <img src="${disease.image}" alt="${disease.name}" class="disease-img">
+                    <div class="disease-content">
+                        <h3 class="disease-name">${disease.name}</h3>
+                        <p class="disease-scientific">${disease.scientific}</p>
+                        <div class="disease-plants">
+                            ${plantTags}
+                        </div>
+                        <button class="btn view-treatment" data-id="${disease.id}">View Treatment</button>
+                    </div>
+                `;
+                diseaseContainer.appendChild(card);
+            });
+
+            // Add event listeners to view treatment buttons
+            document.querySelectorAll('.view-treatment').forEach(button => {
+                button.addEventListener('click', function() {
+                    const diseaseId = parseInt(this.getAttribute('data-id'));
+                    showTreatmentModal(diseaseId);
+                });
+            });
+        }
+
+        // Show treatment modal
+        function showTreatmentModal(diseaseId) {
+            const disease = diseases.find(d => d.id === diseaseId);
+            if (disease) {
+                modalDiseaseName.textContent = disease.name;
+                modalScientificName.textContent = disease.scientific;
+                modalDiseaseImg.src = disease.image;
+                modalDiseaseImg.alt = disease.name;
+                
+                // Populate plant tags
+                modalPlants.innerHTML = '';
+                disease.plants.forEach(plant => {
+                    const tag = document.createElement('span');
+                    tag.className = 'plant-tag';
+                    tag.textContent = plant;
+                    modalPlants.appendChild(tag);
+                });
+                
+                // Populate symptoms
+                modalSymptoms.innerHTML = '';
+                disease.symptoms.forEach(symptom => {
+                    const li = document.createElement('li');
+                    li.textContent = symptom;
+                    modalSymptoms.appendChild(li);
+                });
+                
+                // Populate prevention
+                modalPrevention.innerHTML = '';
+                disease.prevention.forEach(method => {
+                    const li = document.createElement('li');
+                    li.textContent = method;
+                    modalPrevention.appendChild(li);
+                });
+                
+                // Populate chemical treatments
+                modalChemicalDesc.textContent = disease.chemical.description;
+                modalChemical.innerHTML = '';
+                disease.chemical.products.forEach(product => {
+                    const card = document.createElement('div');
+                    card.className = 'chemical-card';
+                    card.innerHTML = `
+                        <div class="chemical-name">${product.name}</div>
+                        <div class="chemical-dosage">${product.dosage}</div>
+                    `;
+                    modalChemical.appendChild(card);
+                });
+                
+                // Populate organic treatments
+                modalOrganic.innerHTML = '';
+                disease.organic.forEach(method => {
+                    const li = document.createElement('li');
+                    li.textContent = method;
+                    modalOrganic.appendChild(li);
+                });
+                
+                treatmentModal.style.display = 'block';
+            }
+        }
+
+        // Filter diseases by plant type
+        function filterDiseases(plantType) {
+            if (plantType === 'all') {
+                return diseases;
+            }
+            return diseases.filter(disease => disease.plants.includes(plantType));
+        }
+
+        // Search diseases
+        function searchDiseases(query) {
+            if (!query) return diseases;
+            
+            const lowerQuery = query.toLowerCase();
+            return diseases.filter(disease => 
+                disease.name.toLowerCase().includes(lowerQuery) ||
+                disease.scientific.toLowerCase().includes(lowerQuery) ||
+                disease.plants.some(plant => plant.toLowerCase().includes(lowerQuery)) ||
+                disease.symptoms.some(symptom => symptom.toLowerCase().includes(lowerQuery))
+            );
+        }
+
+        // Close modal
+        closeModal.addEventListener('click', function() {
+            treatmentModal.style.display = 'none';
+        });
+
+        // Close modal when clicking outside
+        window.addEventListener('click', function(event) {
+            if (event.target === treatmentModal) {
+                treatmentModal.style.display = 'none';
+            }
+        });
+
+        // Filter button event listeners
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                // Update active button
+                filterBtns.forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                
+                // Filter diseases
+                const plantType = this.getAttribute('data-filter');
+                const filteredDiseases = filterDiseases(plantType);
+                populateDiseaseCards(filteredDiseases);
+            });
+        });
+
+        // Search input event listener
+        searchInput.addEventListener('input', function() {
+            const query = this.value;
+            const filteredDiseases = searchDiseases(query);
+            populateDiseaseCards(filteredDiseases);
+        });
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            populateDiseaseCards();
+        });
+    </script>
+</body>
+</html>
